@@ -8,6 +8,7 @@ loadEnv({ path: [".env.local", ".env"], quiet: true });
 
 // eslint-disable-next-line import/no-default-export
 export default definePrismaConfig({
+  skills: { agents: ["claude"] },
   orm: ormConfig({
     contract: "./src/prisma/contract.prisma",
     db: {

@@ -1,4 +1,4 @@
-import { tailwindConfig } from "@ostermann/prettier-config/tailwind";
+import tailwindConfig from "@ostermann/prettier-config/tailwind";
 
 /**
  * @type {import("prettier").Config &
@@ -27,5 +27,4 @@ const config = {
   tailwindFunctions: ["classnames", "clsx", "cn", "cva", "tv"],
 };
 
-// eslint-disable-next-line import/no-default-export
 export default config;

@@ -1,0 +1,120 @@
+{
+  /* Editor */
+  "editor.codeActionsOnSave": ["source.fixAll.eslint"],
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  /* Explorer */
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "eslint.config.js": "prettier.config.js, .prettierignore",
+    "package.json": "package-lock.json, .npmrc, skills-lock.json",
+    "tsconfig.json": "tsconfig.*.json, components.json, .editorconfig",
+    "README.md": "CHANGELOG.md"
+  },
+  /* Files */
+  "files.associations": {
+    ".prettierrc": "jsonc",
+    "*.env": "properties",
+    ".env.*": "properties",
+    "*.css": "tailwindcss"
+  },
+  "files.exclude": {
+    "**/.claude": false,
+    "**/.tanstack": true
+  },
+  "files.trimFinalNewlines": true,
+  "files.watcherExclude": {
+    "**/routeTree.gen.ts": true
+  },
+  "files.readonlyInclude": {
+    "**/routeTree.gen.ts": true,
+    "src/**/codegen/**/*": true,
+    "src/prisma/contract.d.ts": true,
+    "src/prisma/contract.json": true
+  },
+  /* Search */
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/*.code-search": true,
+    "**/Migrations": true,
+    "src/**/codegen/**/*": true
+  },
+  "search.useIgnoreFiles": false,
+  /* Workbench */
+  "workbench.editor.customLabels.enabled": true,
+  "workbench.editor.customLabels.patterns": {
+    // TanStack Router: default configuration
+    "**/routes/**/route.tsx": "${dirname}/route.tsx",
+    "**/routes/**/index.tsx": "${dirname}/index.tsx",
+    // TanStack Router: custom configuration
+    "**/routes/**/+layout.tsx": "${dirname}/+layout.tsx",
+    "**/routes/**/+page.tsx": "${dirname}/+page.tsx"
+  },
+  /* Extensions */
+  // Better TODO Tree
+  "better-todo-tree.tree.scanMode": "workspace",
+  // Command Variable
+  "commandvariable.remember.persistent.file": "${workspaceFolder}${pathSeparator}.vscode${pathSeparator}command_variables.json",
+  // ESLint
+  "eslint.format.enable": true,
+  // Path AutoComplete
+  "path-autocomplete.extensionOnImport": true,
+  // Prisma
+  "prisma.hidePrisma6Prompts": true,
+  "prisma.scriptRunner": "npx",
+  "prisma.schemaPath": "/src/prisma/contract.prisma",
+  "prisma.enableDiagnostics": false,
+  // Tailwind CSS
+  "tailwindCSS.experimental.classRegex": [
+    // https://github.com/paolotiu/tailwind-intellisense-regex-list?tab=readme-ov-file#tailwind-variants
+    ["tv\\(([^;]*)\\;", "{?\\s?[\\w].*:\\s*?[\"'`]([^\"'`]*).*?,?\\s?}?"],
+    // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1032#issuecomment-2575812786
+    ["(?<=cva\\([\\s\\S]*?)[\"']([^\"']+)[\"']"],
+    // https://github.com/paolotiu/tailwind-intellisense-regex-list?tab=readme-ov-file#string-endings-most-useful
+    ["\\b\\w*ClassName\\b\\s*(?:=|:)\\s*[\"'`]([^\"'`]*)[\"'`]"],
+    ["\\b\\w*ClassNames\\b\\s*(?:=|:)\\s*[\"'`]([^\"'`]*)[\"'`]"],
+    ["className\\s*:\\s*[\"'`]([^\"'`]*)[\"'`]"],
+    // cn("className")
+    ["cn\\(([^)]*)\\)", "[\"'`]([^\"'`]*)[\"'`]"],
+    // className={""}
+    ["[cC]lass[nN]ame={([^}]*)", "[\"'`]([^\"'`]*)[\"'`]"],
+    // useResolveClassNames("className")
+    ["useResolveClassNames\\(([^)]*)\\)", "[\"'`]([^\"'`]*)[\"'`]"]
+  ],
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
+  /* File Types */
+  // Javascript
+  "[javascript]": {
+    "editor.defaultColorDecorators": "always"
+  },
+  // Typescript
+  "[typescript]": {
+    "editor.defaultColorDecorators": "always"
+  },
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.format.semicolons": "insert",
+  // - Exclude from import suggestions. These imports should only be used in specific components
+  "js/ts.preferences.autoImportSpecifierExcludeRegexes": [
+    "@base-ui/react/*",
+    "cmdk",
+    "node:process",
+    "process",
+    "ramda",
+    "tailwind-variants/lite",
+    "zod/mini",
+    "zod/v3",
+    "zod/v4-mini",
+    "zod/v4"
+  ],
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.preferences.includePackageJsonAutoImports": "on",
+  "js/ts.preferences.quoteStyle": "double",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  /* Other */
+  "git.branchPrefix": "feature/RO_",
+  "git.inputValidationSubjectLength": 500,
+  "json.format.keepLines": true,
+  "npm.packageManager": "npm"
+}

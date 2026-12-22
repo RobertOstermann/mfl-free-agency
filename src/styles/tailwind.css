@@ -1,21 +1,336 @@
-@import 'tailwindcss' source('../');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/oswald/500.css";
+@import "@fontsource/oswald/700.css";
+@import "@fontsource/bangers/400.css";
 
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+/* @custom-variant dark (&:is(.dark *)); */
+@custom-variant dark (&:where(.dark, .dark *));
+/* Base UI marks orientation with data-orientation; shadcn uses these names */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+
+/* #region Scrollbar */
+@supports (-webkit-appearance: none) {
+  #root ::-webkit-scrollbar {
+    width: auto;
+    height: auto;
+  }
+
+  #root {
+    scrollbar-color: var(--color-navy-300) transparent;
   }
 }
 
-html {
-  color-scheme: light dark;
-}
-* {
-  @apply border-gray-200 dark:border-gray-800;
-}
+/* #endregion */
+
 body {
-  @apply bg-gray-50 text-gray-950 dark:bg-gray-900 dark:text-gray-200;
+  @apply m-0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/*
+ * Type: Roboto (`font-sans`) for body text; Oswald (`font-display`) for
+ * headings, prices and names on the stage; Bangers only for the sold stamp.
+ *
+ * Look: flat. Depth comes from the surfaces (below) and a 1px `border`. Color
+ * and glow belong to the player on the stage, in their NFL team's color. Brand
+ * blue (`primary`) means "act here"; green (`success`) means winning or signed;
+ * orange (`highlight`) means time is running out. `rounded-md` for controls,
+ * `rounded-lg` for cards and panels, `rounded-full` for logos and pills.
+ */
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-bangers: "Bangers", ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-page: 1rem;
+  --spacing-card: 1rem;
+  --spacing-section: 1.5rem;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --spacing-card: 1.5rem;
+  }
+}
+
+/* #region Palette */
+/*
+ * Brand and status colors. The site is dark only.
+ */
+@theme static {
+  --color-white: #eeeeee;
+  --color-black: #070707;
+
+  /* Blue (400 is the primary, 800 the dark blue) */
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #a8c7fa;
+  --color-brand-300: #6fb3ff;
+  --color-brand-400: #3399ff;
+  --color-brand-500: #1a7fe6;
+  --color-brand-600: #0f63bf;
+  --color-brand-700: #0d4d96;
+  --color-brand-800: #002a7c;
+  --color-brand-900: #0a2160;
+  --color-brand-950: #06143a;
+
+  /* Backgrounds: 950 is the page, 800 the header */
+  --color-navy-50: #eef3f8;
+  --color-navy-100: #d6e1ec;
+  --color-navy-200: #afc2d4;
+  --color-navy-300: #8fa8be;
+  --color-navy-400: #6683a0;
+  --color-navy-500: #4a6582;
+  --color-navy-600: #3a4e65;
+  --color-navy-700: #2b3949;
+  --color-navy-800: #1e2a38;
+  --color-navy-900: #111a26;
+  --color-navy-950: #060c14;
+
+  /* Orange (400) */
+  --color-flame-50: #fff6ed;
+  --color-flame-100: #ffead4;
+  --color-flame-200: #ffd1a8;
+  --color-flame-300: #ffb470;
+  --color-flame-400: #ff9933;
+  --color-flame-500: #f97d12;
+  --color-flame-600: #dd6208;
+  --color-flame-700: #b7490b;
+  --color-flame-800: #923a10;
+  --color-flame-900: #763110;
+  --color-flame-950: #401606;
+
+  /* Greys: 900 is a card, 950 the dark grey */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #eeeeee;
+  --color-neutral-300: #e0e0e0;
+  --color-neutral-400: #bdbdbd;
+  --color-neutral-500: #9e9e9e;
+  --color-neutral-600: #757575;
+  --color-neutral-700: #616161;
+  --color-neutral-800: #424242;
+  --color-neutral-900: #202020;
+  --color-neutral-950: #151515;
+
+  --color-error-50: #fef3f2;
+  --color-error-100: #fee4e2;
+  --color-error-200: #ffcdc9;
+  --color-error-300: #ffa69f;
+  --color-error-400: #ff7f76;
+  --color-error-500: #f44336;
+  --color-error-600: #e02d1f;
+  --color-error-700: #bc2216;
+  --color-error-800: #9b2016;
+  --color-error-900: #6b1817;
+  --color-error-950: #450a07;
+
+  --color-success-50: #e8f5e9;
+  --color-success-100: #c8e6c9;
+  --color-success-200: #a5d6a7;
+  --color-success-300: #81c784;
+  --color-success-400: #66bb6a;
+  --color-success-500: #4caf50;
+  --color-success-600: #43a047;
+  --color-success-700: #388e3c;
+  --color-success-800: #2e7d32;
+  --color-success-900: #1b5e20;
+  --color-success-950: #0d3311;
+
+  --color-warning-50: #fff8e1;
+  --color-warning-100: #ffecb3;
+  --color-warning-200: #ffe082;
+  --color-warning-300: #ffd54f;
+  --color-warning-400: #ffca28;
+  --color-warning-500: #ffc107;
+  --color-warning-600: #ffb300;
+  --color-warning-700: #ffa000;
+  --color-warning-800: #ff8f00;
+  --color-warning-900: #ff6f00;
+  --color-warning-950: #4d2100;
+}
+
+/* #endregion */
+
+/* #region shadcn */
+/*
+ * The app is dark only: `.dark` is always set on `<html>` so shadcn's `dark:`
+ * variants apply.
+ *
+ * Surfaces, from back to front: `background` (the page), `surface-inset`
+ * (wells and panels set into the page), `card`, `surface-raised` (a card or
+ * row on a card), and `popover` (menus, dialogs). Greys are navy-tinted;
+ * `neutral-*` is for text, not surfaces.
+ *
+ * Text colors pass 4.5:1 on every surface.
+ */
+:root,
+.dark {
+  --radius: 0.65rem;
+  --background: var(--color-navy-950);
+  --foreground: var(--color-neutral-300);
+  --surface-inset: color-mix(
+    in oklab,
+    var(--color-navy-900) 50%,
+    var(--color-navy-950)
+  );
+  --card: var(--color-navy-900);
+  --card-foreground: var(--color-neutral-300);
+  --surface-raised: color-mix(
+    in oklab,
+    var(--color-navy-800) 50%,
+    var(--color-navy-900)
+  );
+  --popover: var(--color-navy-900);
+  --popover-foreground: var(--color-neutral-300);
+  --primary: var(--color-brand-400);
+  --primary-foreground: var(--color-black);
+  --secondary: var(--color-navy-700);
+  --secondary-foreground: var(--color-neutral-200);
+  --muted: var(--color-navy-800);
+  --muted-foreground: var(--color-navy-300);
+  --accent: var(--color-navy-800);
+  --accent-foreground: var(--color-neutral-100);
+  /* Text, borders and tints; solid fills use `error-700` with white text */
+  --destructive: var(--color-error-400);
+  --border: var(--color-navy-700);
+  --input: oklch(1 0 0 / 25%);
+  --input-background: color-mix(in oklab, var(--input) 50%, transparent);
+  --ring: var(--color-brand-400);
+
+  /* Custom colors: each works as text on any surface, and as a fill with its
+     `-foreground` text */
+  --success: var(--color-success-500);
+  --success-foreground: var(--color-black);
+  --warning: var(--color-warning-500);
+  --warning-foreground: var(--color-black);
+  --highlight: var(--color-flame-400);
+  --highlight-foreground: var(--color-black);
+  /* The selected tab, chip, toggle or bid preset */
+  --selected: var(--color-brand-700);
+  --selected-foreground: var(--color-white);
+  /* Medals for first, second and third place */
+  --gold: #d4af37;
+
+  /*
+   * shadcn popups sit above the drawers (1200), the top bar (1250) and the
+   * bottom nav (1150).
+   */
+  --z-overlay: 1300;
+
+  color-scheme: dark;
+}
+
+/* #endregion */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-raised: var(--surface-raised);
+
+  /* Custom colors */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
+  --color-gold: var(--gold);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* #region Pointer cursor */
+/*
+ * Anything clickable gets the hand. Deliberately outside @layer so it also beats
+ * the `cursor-default` that shadcn puts on menu and list items. Disabled
+ * controls keep their own cursor, as does the sidebar's resize rail.
+ */
+:is(
+  button,
+  [role="button"],
+  [role="radio"],
+  [role="checkbox"],
+  [role="switch"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  label:has([role="radio"], [role="checkbox"], [role="switch"]),
+  :is([role="radio"], [role="checkbox"], [role="switch"]) ~ label
+):not(
+  :disabled,
+  [aria-disabled="true"],
+  [data-disabled]:not([data-disabled="false"]),
+  [data-sidebar="rail"]
+) {
+  cursor: pointer;
+}
+
+/* #endregion */
+
+/* #region Document */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-tap-highlight-color: #50505025;
+}
+
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
+
+/* #endregion */
+

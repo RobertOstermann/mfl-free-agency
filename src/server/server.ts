@@ -145,7 +145,7 @@ export const createServer = async (
           usePolling: true,
           interval: 100,
         },
-        hmr: {
+        ws: {
           port: HMR_PORT,
         },
       },
@@ -154,9 +154,9 @@ export const createServer = async (
 
     // Load the tRPC middleware through vite's SSR module graph rather than
     // importing it at the top of this file. The express app outlives every
-    // edit, so a change under src/server/ only invalidates the module here
-    // instead of restarting the process and tearing down the HMR socket that
-    // the browser is attached to.
+    // edit, so a change under src/server/ or src/shared/ only invalidates the
+    // module here instead of restarting the process and tearing down the HMR
+    // socket that the browser is attached to.
     //
     // The load is deferred to the first request and cached. A module that
     // throws while evaluating (a syntax error, a bad env var) then surfaces as
@@ -166,7 +166,11 @@ export const createServer = async (
 
     viteServer.watcher.on("change", (file) => {
       const changed = path.relative(root, file);
-      if (!changed.startsWith(path.join("src", "server"))) return;
+      // The server uses the shared code too, such as the auction's rules
+      const isServerCode = ["server", "shared"].some((folder) =>
+        changed.startsWith(path.join("src", folder, path.sep)),
+      );
+      if (!isServerCode) return;
 
       // Drop the cached module so the next request re-evaluates it.
       trpcMiddleWarePromise = undefined;

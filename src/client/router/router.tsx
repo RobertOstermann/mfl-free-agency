@@ -1,41 +1,14 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
-import { createTRPCClient, httpBatchLink } from "@trpc/client";
-import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 
-import { Spinner } from "@/client/components/Spinner";
 import { routeTree } from "@/client/router/codegen/routeTree.gen";
-import type { AppRouter } from "@/server/trpc";
-
-export const queryClient = new QueryClient();
-
-export const trpc = createTRPCOptionsProxy<AppRouter>({
-  client: createTRPCClient({
-    links: [
-      httpBatchLink({
-        // since we are using Vite, the server is running on the same port,
-        // this means in dev the url is `http://localhost:3000/api/trpc`
-        // and since its from the same origin, we don't need to explicitly set the full URL
-        url: "/api/trpc",
-      }),
-    ],
-  }),
-  queryClient,
-});
+import { queryClient } from "@/client/router/trpc";
 
 export function createRouter() {
-  const router = createTanStackRouter({
+  return createTanStackRouter({
     routeTree,
     defaultPreload: "intent",
-    context: {
-      trpc,
-      queryClient,
-    },
-    defaultPendingComponent: () => (
-      <div className="p-2 text-2xl">
-        <Spinner />
-      </div>
-    ),
+    scrollRestoration: true,
     Wrap: function WrapComponent({ children }) {
       return (
         <QueryClientProvider client={queryClient}>
@@ -44,8 +17,6 @@ export function createRouter() {
       );
     },
   });
-
-  return router;
 }
 
 // Register the router instance for type safety

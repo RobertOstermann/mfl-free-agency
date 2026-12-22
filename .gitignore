@@ -31,12 +31,19 @@ dist
 # misc
 .DS_Store
 .vs
-public/.DS_Store
 
-client/dev-dist
+# VS Code: copied from .vscode/recommended by `npm run setup`
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/command_variables.json
+.vscode/database-client.json
+
+# per-developer Claude Code files
+.claude/CLAUDE.local.md
+.claude/settings.local.json
+
+# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-node_modules/
-dist/
 .env

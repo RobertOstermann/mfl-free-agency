@@ -17,7 +17,6 @@
     "strictNullChecks": true,
     "allowJs": false,
     "skipLibCheck": true,
-    "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
@@ -28,7 +27,6 @@
 
     /* Project Setup */
     "paths": {
-      "@routes/*": ["./src/router/routes/*"],
       "@/*": ["./src/*"]
     },
 
@@ -38,7 +36,7 @@
       {
         "name": "ts-plugin-sort-import-suggestions",
         "moveUpPatterns": ["@/", "\\.{1,2}/"], // Move local imports up
-        "moveDownPatterns": ["@radix-ui", "lucide-react"] // Move less used imports down
+        "moveDownPatterns": ["@base-ui", "lucide-react"] // Move less used imports down
       }
     ]
   },

@@ -56,7 +56,7 @@ const program = new Command()
   .addHelpText(
     "after",
     `\n${chalk.bold("Checks:")}\n` +
-      "  TypeScript, ESLint, Expo Doctor, Audit " +
+      "  TypeScript, ESLint, Tests " +
       chalk.dim("(commands adjust automatically with --fix)"),
   )
   .parse();
@@ -82,6 +82,7 @@ const commands: CommandDetails[] = [
     name: "ESLint",
     cmd: shouldFix ? "npm run fix" : "npm run lint",
   },
+  { name: "Tests", cmd: "npm test" },
 ];
 
 const spinnerFrames: string[] = cliSpinners.dots.frames;

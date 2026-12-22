@@ -1,10 +1,23 @@
 {
   "recommendations": [
-    // EditorConfig for VS Code
-    "editorconfig.editorconfig",
-    // ESLint
+    "alcyon-dev.git-skip",
+    "bradlc.vscode-tailwindcss",
+    "christian-kohler.npm-intellisense",
+    "codeandstuff.package-json-upgrade",
     "dbaeumer.vscode-eslint",
-    // Tailwind CSS IntelliSense
-    "bradlc.vscode-tailwindcss"
+    "donjayamanne.githistory",
+    "eamodio.gitlens",
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    "ghmcadams.lintlens",
+    "ionutvmi.path-autocomplete",
+    "mhutchie.git-graph",
+    "mikestead.dotenv",
+    "oderwat.indent-rainbow",
+    "pflannery.vscode-versionlens",
+    "prisma.prisma",
+    "rioj7.command-variable",
+    "srmeyers.git-prefix",
+    "vitest.explorer"
   ]
 }

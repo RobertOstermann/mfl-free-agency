@@ -10,98 +10,63 @@
 
 import { Route as rootRouteImport } from "./../routes/__root";
 import { Route as Char43pageRouteImport } from "./../routes/+page";
-import { Route as DashboardRouteImport } from "./../routes/dashboard";
-import { Route as DashboardIndexRouteImport } from "./../routes/dashboard.index";
-import { Route as DashboardPostsRouteImport } from "./../routes/dashboard.posts";
-import { Route as DashboardPostsPostIdRouteImport } from "./../routes/dashboard.posts.$postId";
-import { Route as DashboardPostsIndexRouteImport } from "./../routes/dashboard.posts.index";
+import { Route as CapRouteImport } from "./../routes/cap";
+import { Route as CommissionerRouteImport } from "./../routes/commissioner";
+import { Route as PlayersRouteImport } from "./../routes/players";
 
 const Char43pageRoute = Char43pageRouteImport.update({
   id: "/",
   path: "/",
   getParentRoute: () => rootRouteImport,
 } as any);
-const DashboardRoute = DashboardRouteImport.update({
-  id: "/dashboard",
-  path: "/dashboard",
+const CapRoute = CapRouteImport.update({
+  id: "/cap",
+  path: "/cap",
   getParentRoute: () => rootRouteImport,
 } as any);
-const DashboardIndexRoute = DashboardIndexRouteImport.update({
-  id: "/index",
-  path: "/index",
-  getParentRoute: () => DashboardRoute,
+const CommissionerRoute = CommissionerRouteImport.update({
+  id: "/commissioner",
+  path: "/commissioner",
+  getParentRoute: () => rootRouteImport,
 } as any);
-const DashboardPostsRoute = DashboardPostsRouteImport.update({
-  id: "/posts",
-  path: "/posts",
-  getParentRoute: () => DashboardRoute,
-} as any);
-const DashboardPostsPostIdRoute = DashboardPostsPostIdRouteImport.update({
-  id: "/$postId",
-  path: "/$postId",
-  getParentRoute: () => DashboardPostsRoute,
-} as any);
-const DashboardPostsIndexRoute = DashboardPostsIndexRouteImport.update({
-  id: "/index",
-  path: "/index",
-  getParentRoute: () => DashboardPostsRoute,
+const PlayersRoute = PlayersRouteImport.update({
+  id: "/players",
+  path: "/players",
+  getParentRoute: () => rootRouteImport,
 } as any);
 
 export interface FileRoutesByFullPath {
   "/": typeof Char43pageRoute;
-  "/dashboard": typeof DashboardRouteWithChildren;
-  "/dashboard/index": typeof DashboardIndexRoute;
-  "/dashboard/posts": typeof DashboardPostsRouteWithChildren;
-  "/dashboard/posts/$postId": typeof DashboardPostsPostIdRoute;
-  "/dashboard/posts/index": typeof DashboardPostsIndexRoute;
+  "/cap": typeof CapRoute;
+  "/commissioner": typeof CommissionerRoute;
+  "/players": typeof PlayersRoute;
 }
 export interface FileRoutesByTo {
   "/": typeof Char43pageRoute;
-  "/dashboard": typeof DashboardRouteWithChildren;
-  "/dashboard/index": typeof DashboardIndexRoute;
-  "/dashboard/posts": typeof DashboardPostsRouteWithChildren;
-  "/dashboard/posts/$postId": typeof DashboardPostsPostIdRoute;
-  "/dashboard/posts/index": typeof DashboardPostsIndexRoute;
+  "/cap": typeof CapRoute;
+  "/commissioner": typeof CommissionerRoute;
+  "/players": typeof PlayersRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   "/": typeof Char43pageRoute;
-  "/dashboard": typeof DashboardRouteWithChildren;
-  "/dashboard/index": typeof DashboardIndexRoute;
-  "/dashboard/posts": typeof DashboardPostsRouteWithChildren;
-  "/dashboard/posts/$postId": typeof DashboardPostsPostIdRoute;
-  "/dashboard/posts/index": typeof DashboardPostsIndexRoute;
+  "/cap": typeof CapRoute;
+  "/commissioner": typeof CommissionerRoute;
+  "/players": typeof PlayersRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths:
-    | "/"
-    | "/dashboard"
-    | "/dashboard/index"
-    | "/dashboard/posts"
-    | "/dashboard/posts/$postId"
-    | "/dashboard/posts/index";
+  fullPaths: "/" | "/cap" | "/commissioner" | "/players";
   fileRoutesByTo: FileRoutesByTo;
-  to:
-    | "/"
-    | "/dashboard"
-    | "/dashboard/index"
-    | "/dashboard/posts"
-    | "/dashboard/posts/$postId"
-    | "/dashboard/posts/index";
-  id:
-    | "__root__"
-    | "/"
-    | "/dashboard"
-    | "/dashboard/index"
-    | "/dashboard/posts"
-    | "/dashboard/posts/$postId"
-    | "/dashboard/posts/index";
+  to: "/" | "/cap" | "/commissioner" | "/players";
+  id: "__root__" | "/" | "/cap" | "/commissioner" | "/players";
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   Char43pageRoute: typeof Char43pageRoute;
-  DashboardRoute: typeof DashboardRouteWithChildren;
+  CapRoute: typeof CapRoute;
+  CommissionerRoute: typeof CommissionerRoute;
+  PlayersRoute: typeof PlayersRoute;
 }
 
 declare module "@tanstack/react-router" {
@@ -113,75 +78,35 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof Char43pageRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    "/dashboard": {
-      id: "/dashboard";
-      path: "/dashboard";
-      fullPath: "/dashboard";
-      preLoaderRoute: typeof DashboardRouteImport;
+    "/cap": {
+      id: "/cap";
+      path: "/cap";
+      fullPath: "/cap";
+      preLoaderRoute: typeof CapRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    "/dashboard/index": {
-      id: "/dashboard/index";
-      path: "/index";
-      fullPath: "/dashboard/index";
-      preLoaderRoute: typeof DashboardIndexRouteImport;
-      parentRoute: typeof DashboardRoute;
+    "/commissioner": {
+      id: "/commissioner";
+      path: "/commissioner";
+      fullPath: "/commissioner";
+      preLoaderRoute: typeof CommissionerRouteImport;
+      parentRoute: typeof rootRouteImport;
     };
-    "/dashboard/posts": {
-      id: "/dashboard/posts";
-      path: "/posts";
-      fullPath: "/dashboard/posts";
-      preLoaderRoute: typeof DashboardPostsRouteImport;
-      parentRoute: typeof DashboardRoute;
-    };
-    "/dashboard/posts/$postId": {
-      id: "/dashboard/posts/$postId";
-      path: "/$postId";
-      fullPath: "/dashboard/posts/$postId";
-      preLoaderRoute: typeof DashboardPostsPostIdRouteImport;
-      parentRoute: typeof DashboardPostsRoute;
-    };
-    "/dashboard/posts/index": {
-      id: "/dashboard/posts/index";
-      path: "/index";
-      fullPath: "/dashboard/posts/index";
-      preLoaderRoute: typeof DashboardPostsIndexRouteImport;
-      parentRoute: typeof DashboardPostsRoute;
+    "/players": {
+      id: "/players";
+      path: "/players";
+      fullPath: "/players";
+      preLoaderRoute: typeof PlayersRouteImport;
+      parentRoute: typeof rootRouteImport;
     };
   }
 }
 
-interface DashboardPostsRouteChildren {
-  DashboardPostsPostIdRoute: typeof DashboardPostsPostIdRoute;
-  DashboardPostsIndexRoute: typeof DashboardPostsIndexRoute;
-}
-
-const DashboardPostsRouteChildren: DashboardPostsRouteChildren = {
-  DashboardPostsPostIdRoute: DashboardPostsPostIdRoute,
-  DashboardPostsIndexRoute: DashboardPostsIndexRoute,
-};
-
-const DashboardPostsRouteWithChildren = DashboardPostsRoute._addFileChildren(
-  DashboardPostsRouteChildren,
-);
-
-interface DashboardRouteChildren {
-  DashboardIndexRoute: typeof DashboardIndexRoute;
-  DashboardPostsRoute: typeof DashboardPostsRouteWithChildren;
-}
-
-const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardIndexRoute: DashboardIndexRoute,
-  DashboardPostsRoute: DashboardPostsRouteWithChildren,
-};
-
-const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
-  DashboardRouteChildren,
-);
-
 const rootRouteChildren: RootRouteChildren = {
   Char43pageRoute: Char43pageRoute,
-  DashboardRoute: DashboardRouteWithChildren,
+  CapRoute: CapRoute,
+  CommissionerRoute: CommissionerRoute,
+  PlayersRoute: PlayersRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

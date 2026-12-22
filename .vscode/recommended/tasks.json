@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm start",
+      "type": "npm",
+      "script": "start",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "close": false
+      }
+    },
+    {
+      "label": "npm run mfl:mock",
+      "type": "npm",
+      "script": "mfl:mock",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "close": false
+      }
+    },
+    {
+      "label": "npm run db:update",
+      "type": "npm",
+      "script": "db:update",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "close": false
+      }
+    },
+    {
+      "label": "npm test (watch)",
+      "type": "shell",
+      "command": "npx vitest",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "close": false
+      }
+    }
+  ],
+  "inputs": []
+}
