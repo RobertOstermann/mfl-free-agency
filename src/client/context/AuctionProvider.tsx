@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useSubscription } from "@trpc/tanstack-react-query";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle, RotateCcw } from "lucide-react";
 
 import { Button } from "@/client/components/shadcn/ui/button";
+import { StatusMessage } from "@/client/components/StatusMessage";
 import type { AuctionContextValue } from "@/client/context/auction";
 import { AuctionContext } from "@/client/context/auction";
 import { trpc } from "@/client/router/trpc";
@@ -65,22 +66,33 @@ export function AuctionProvider({ children }: { children: ReactNode }) {
   }, [isWaiting]);
 
   const error = session.error ?? season.error ?? live.error;
+  if (!value && (error ?? isSlow)) {
+    return (
+      <StatusMessage
+        title={error ? "Can't connect" : "Still warming up"}
+        description={
+          <p role="alert">
+            {/* Only the server's own messages are written for people */}
+            {error?.data
+              ? error.message
+              : "The site isn't answering yet. If it just restarted, that can take a minute. Otherwise, check your connection."}
+          </p>
+        }
+      >
+        <Button size="lg" onClick={() => window.location.reload()}>
+          <RotateCcw />
+          Try again
+        </Button>
+      </StatusMessage>
+    );
+  }
   if (!value) {
     return (
-      <div className="flex min-h-svh flex-col items-center justify-center gap-4 p-page text-center">
-        {(error ?? isSlow) ? (
-          <>
-            <p className="max-w-md">
-              {error?.message ?? "This is taking longer than it should."}
-            </p>
-            <Button onClick={() => window.location.reload()}>Try again</Button>
-          </>
-        ) : (
-          <LoaderCircle
-            className="size-10 animate-spin text-primary"
-            aria-label="Loading"
-          />
-        )}
+      <div className="flex min-h-svh items-center justify-center">
+        <LoaderCircle
+          className="size-10 animate-spin text-primary"
+          aria-label="Loading"
+        />
       </div>
     );
   }

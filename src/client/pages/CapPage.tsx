@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { RotateCcw } from "lucide-react";
 
 import { PageHeader } from "@/client/components/PageHeader";
+import { Button } from "@/client/components/shadcn/ui/button";
 import {
   Card,
   CardContent,
@@ -11,6 +13,7 @@ import {
   CardTitle,
 } from "@/client/components/shadcn/ui/card";
 import { SkeletonText } from "@/client/components/SkeletonText";
+import { StatusMessage } from "@/client/components/StatusMessage";
 import { useAuction } from "@/client/context/auction";
 import type { PricedPlayer } from "@/client/pages/cap/AvailableCard";
 import { AvailableCard } from "@/client/pages/cap/AvailableCard";
@@ -38,7 +41,7 @@ type Projections = Record<string, number>;
 export function CapPage() {
   const { season, auction, freeAgents, rosters, myTeamId, getTeam } =
     useAuction();
-  const { data, error } = useQuery(
+  const { data, error, isFetching, refetch } = useQuery(
     trpc.cap.get.queryOptions(undefined, { refetchInterval: 5 * 60_000 }),
   );
   const [teamId, setTeamId] = useState(
@@ -53,10 +56,20 @@ export function CapPage() {
   // Only without anything to show: a failed refresh keeps what there was
   if (error && !data) {
     return (
-      <main className="mx-auto flex max-w-400 flex-col gap-section p-page py-8">
-        <PageHeader title="Cap tracker" />
-        <p role="alert">MFL can&apos;t be reached right now. Try again soon.</p>
-      </main>
+      <StatusMessage
+        title="No word from MFL"
+        description={
+          <p role="alert">
+            The cap tracker reads rosters from MFL, which can&apos;t be reached
+            right now. Try again in a minute.
+          </p>
+        }
+      >
+        <Button size="lg" disabled={isFetching} onClick={() => void refetch()}>
+          <RotateCcw />
+          Try again
+        </Button>
+      </StatusMessage>
     );
   }
 
