@@ -26,11 +26,7 @@ const serverBuildConfig: BuildEnvironmentOptions = {
   copyPublicDir: false,
   emptyOutDir: true,
   rolldownOptions: {
-    input: {
-      server: path.resolve(__dirname, "src/server/server.ts"),
-      // Its own file, as it runs as its own process
-      speak: path.resolve(__dirname, "src/server/voice/speak.ts"),
-    },
+    input: path.resolve(__dirname, "src/server/server.ts"),
     output: {
       entryFileNames: "[name].js",
       chunkFileNames: "assets/[name]-[hash].js",

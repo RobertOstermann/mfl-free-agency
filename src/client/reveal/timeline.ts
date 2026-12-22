@@ -1,6 +1,6 @@
 /** Lengths of the reveal's scenes, in milliseconds */
 const INTRO = 6500;
-const PLAYER = 4800;
+const PLAYER = 4200;
 const FIRST_PLAYER = 7000;
 const BOARD = 9000;
 

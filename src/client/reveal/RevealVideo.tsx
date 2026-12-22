@@ -6,7 +6,6 @@ import { Button } from "@/client/components/shadcn/ui/button";
 import { drawReveal, HEIGHT, WIDTH } from "@/client/reveal/drawReveal";
 import { canRecord, recordReveal } from "@/client/reveal/recordReveal";
 import { getRevealLength } from "@/client/reveal/timeline";
-import { useAnnouncements } from "@/client/reveal/useAnnouncements";
 import { useRevealData } from "@/client/reveal/useRevealData";
 import { useSoundtrack } from "@/client/reveal/useSoundtrack";
 
@@ -26,8 +25,7 @@ export function RevealVideo({ startsAt, isOver, onReplay }: RevealVideoProps) {
   const recordingRef = useRef<AbortController>(null);
 
   const { data } = useRevealData();
-  const announcements = useAnnouncements();
-  const sound = useSoundtrack(data?.players.length, announcements);
+  const sound = useSoundtrack(data?.players.length);
 
   const updateSound = useEffectEvent((time: number) => sound.update(time));
   useEffect(() => {
@@ -55,7 +53,6 @@ export function RevealVideo({ startsAt, isOver, onReplay }: RevealVideoProps) {
     try {
       const video = await recordReveal(
         data,
-        announcements,
         setRecorded,
         recordingRef.current.signal,
       );

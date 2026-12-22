@@ -9,8 +9,8 @@ const LEAGUE_COLOR = "#0d4d96";
 const INTRO_TITLES = [500, 1500, 3000] as const;
 /** When a player's number appears */
 const NUMBER_DELAY = 80;
-/** When the player takes the place of the number, after a pause in the voice */
-const getPlayerDelay = (index: number) => (index === 0 ? 1900 : 1550);
+/** When the player takes the place of the number */
+const getPlayerDelay = (index: number) => (index === 0 ? 1900 : 950);
 /** When a row of the board appears */
 const getRowDelay = (index: number) => 250 + index * 110;
 
@@ -350,7 +350,7 @@ type CueScene =
 /** Something on the screen that has a sound, and when it happens */
 export type RevealCue = CueScene & { at: number } & (
     | { type: "scene"; length: number }
-    | { type: "number" | "player" }
+    | { type: "number" }
     | { type: "title" | "row"; step: number }
   );
 
@@ -394,10 +394,6 @@ export function getCues(playerCount: number): RevealCue[] {
       ];
     }
 
-    return [
-      whole,
-      { ...scene, type: "number", at: start + NUMBER_DELAY },
-      { ...scene, type: "player", at: start + getPlayerDelay(item.index) },
-    ];
+    return [whole, { ...scene, type: "number", at: start + NUMBER_DELAY }];
   });
 }

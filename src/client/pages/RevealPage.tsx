@@ -10,7 +10,6 @@ import { useAuction } from "@/client/context/auction";
 import { useNow } from "@/client/hooks/useNow";
 import { RevealVideo } from "@/client/reveal/RevealVideo";
 import { getRevealLength } from "@/client/reveal/timeline";
-import { useAnnouncements } from "@/client/reveal/useAnnouncements";
 import { useRevealData } from "@/client/reveal/useRevealData";
 
 /** The second stage: the order is drawn and shown to everyone at once. */
@@ -79,8 +78,6 @@ const SEEN_KEY = "revealSeen";
 
 function Reveal({ revealAt }: { revealAt: number }) {
   const { freeAgents, clockOffset } = useAuction();
-  // Loaded during the countdown, so the voice is there from the first player
-  useAnnouncements();
   // Set by watching again, which only this person sees
   const [replayAt, setReplayAt] = useState<number | null>(null);
   const liveAt = revealAt - clockOffset;

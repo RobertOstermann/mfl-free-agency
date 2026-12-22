@@ -48,3 +48,9 @@ Nothing to do: from June on, the site uses the new season and reads its teams, r
 npm run checks
 npm run build
 ```
+
+## Deploying
+
+The site runs at <https://mfl-freeagency.azurewebsites.net>. To deploy, open Actions on GitHub, choose Deploy, and press "Run workflow". It restarts the site, so don't do it during free agency.
+
+In Azure, the app needs `DATABASE_URL`, `DATABASE_URL_UNPOOLED` and `SESSION_SECRET` as environment variables. Keep it at one instance: the live auction is in that instance's memory.

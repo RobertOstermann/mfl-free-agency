@@ -1,0 +1,130 @@
+# Puts the site on Azure. Only started by hand, as it restarts the site, which
+# would interrupt a live auction: Actions > Deploy > Run workflow.
+#
+# The app needs these settings in Azure first: DATABASE_URL,
+# DATABASE_URL_UNPOOLED and SESSION_SECRET.
+
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, and never stopped halfway
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  APP_NAME: mfl-freeagency
+  RESOURCE_GROUP: Azure-Resources
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: TypeScript Check
+        run: npm run ts:check
+
+      - name: ESLint Check
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Remove Development Dependencies
+        run: npm prune --omit=dev --ignore-scripts
+
+      - name: Package
+        run: |
+          zip -qr release.zip dist node_modules package.json -x 'node_modules/.bin/*'
+          du -h release.zip
+
+      - name: Upload Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release.zip
+          compression-level: 0
+          retention-days: 7
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+    permissions:
+      id-token: write # To sign in to Azure
+
+    steps:
+      - name: Download Build
+        uses: actions/download-artifact@v4
+        with:
+          name: release
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_447CCD33623F44DBAB3AEF0552926F05 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_104E1030154D42129619DD3C2F8BF6E4 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_0C8A43A3D309461BBD85E2BD2A11E888 }}
+
+      - name: Check Settings
+        run: |
+          names=$(az webapp config appsettings list \
+            --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" \
+            --query '[].name' --output tsv)
+          missing=0
+          for name in DATABASE_URL DATABASE_URL_UNPOOLED SESSION_SECRET; do
+            if ! grep -qx "$name" <<< "$names"; then
+              echo "::error::Add $name to the app's environment variables in Azure"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      # Always On keeps the auction in memory between visits
+      - name: Configure The App
+        run: |
+          az webapp config appsettings set \
+            --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" \
+            --settings NODE_ENV=production SCM_DO_BUILD_DURING_DEPLOYMENT=false \
+            --output none
+          az webapp config set \
+            --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" \
+            --linux-fx-version "NODE|24-lts" \
+            --startup-file "node dist/server/server.js" \
+            --always-on true \
+            --output none
+
+      - name: Deploy to Azure
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.APP_NAME }}
+          package: release.zip
+
+      # Reads the season, so it also checks the database
+      - name: Check The Site
+        run: |
+          curl --fail --silent --show-error --output /dev/null \
+            --retry 20 --retry-delay 10 --retry-all-errors --max-time 60 \
+            "https://$APP_NAME.azurewebsites.net/api/trpc/auction.season"

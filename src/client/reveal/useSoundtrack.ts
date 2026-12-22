@@ -2,17 +2,13 @@ import { useEffect, useRef, useState } from "react";
 
 import type { Soundtrack } from "@/client/reveal/sound";
 import { createSoundtrack } from "@/client/reveal/sound";
-import type { Announcement } from "@/shared/announcement";
 
 /**
  * The reveal's sound, which is on unless it's turned off. Browsers keep a page
  * silent until the person has clicked or typed on it; then it starts by
  * itself.
  */
-export function useSoundtrack(
-  playerCount: number | undefined,
-  announcements: Announcement[],
-) {
+export function useSoundtrack(playerCount: number | undefined) {
   const [isOn, setIsOn] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<{ context: AudioContext; track: Soundtrack }>(null);
@@ -39,10 +35,6 @@ export function useSoundtrack(
       void context.close();
     };
   }, [isOn, playerCount]);
-
-  useEffect(() => {
-    audioRef.current?.track.setAnnouncements(announcements);
-  }, [announcements, isOn, playerCount]);
 
   return {
     isPlaying,

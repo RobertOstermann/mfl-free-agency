@@ -2,7 +2,6 @@ import type { RevealData } from "@/client/reveal/drawReveal";
 import { drawReveal, HEIGHT, WIDTH } from "@/client/reveal/drawReveal";
 import { createSoundtrack } from "@/client/reveal/sound";
 import { getRevealLength } from "@/client/reveal/timeline";
-import type { Announcement } from "@/shared/announcement";
 
 const FORMATS = [
   { mimeType: "video/mp4;codecs=avc1.42E01F,mp4a.40.2", extension: "mp4" },
@@ -19,13 +18,11 @@ export const canRecord = () =>
  * browsers stop drawing in a tab that isn't showing.
  *
  * @param data - What the reveal draws.
- * @param announcements - What the voice says for each player.
  * @param onProgress - Called with how much is done, from 0 to 1.
  * @param signal - Stops the recording.
  */
 export async function recordReveal(
   data: RevealData,
-  announcements: Announcement[],
   onProgress: (done: number) => void,
   signal: AbortSignal,
 ) {
@@ -41,7 +38,6 @@ export async function recordReveal(
   const audio = new AudioContext();
   const speaker = audio.createMediaStreamDestination();
   const sound = createSoundtrack(audio, speaker, data.players.length);
-  sound.setAnnouncements(announcements);
   const recorder = new MediaRecorder(
     new MediaStream([
       ...canvas.captureStream(30).getTracks(),

@@ -1,7 +1,5 @@
 import type { RevealCue } from "@/client/reveal/drawReveal";
 import { getCues } from "@/client/reveal/drawReveal";
-import type { Announcement } from "@/shared/announcement";
-import { VOICE_RATE } from "@/shared/announcement";
 
 /** Chords as MIDI notes, lowest first */
 const D_MINOR = [38, 45, 50, 53, 57];
@@ -27,18 +25,6 @@ function getChord(cue: RevealCue, playerCount: number) {
   }
 
   return cue.scene === "intro" ? D_MINOR : D_MAJOR;
-}
-
-/** Turn an announcement's samples into something that can be played. */
-function readVoice(context: BaseAudioContext, sound: string) {
-  const bytes = Uint8Array.from(atob(sound), (char) => char.charCodeAt(0));
-  const samples = new Int16Array(bytes.buffer);
-  const buffer = context.createBuffer(1, samples.length, VOICE_RATE);
-  buffer
-    .getChannelData(0)
-    .set(Float32Array.from(samples, (sample) => sample / 32768));
-
-  return buffer;
 }
 
 /** Fading noise, which makes sounds ring as if in a large hall */
@@ -78,15 +64,12 @@ export function createSoundtrack(
   limiter.connect(output);
   const mix = context.createGain();
   mix.gain.value = 0.7;
-  // Turned down while the voice speaks
-  const music = context.createGain();
-  music.connect(limiter);
-  mix.connect(music);
+  mix.connect(limiter);
   const hall = context.createConvolver();
   hall.buffer = createEcho(context, 2.6);
   const hallLevel = context.createGain();
   hallLevel.gain.value = 0.35;
-  mix.connect(hall).connect(hallLevel).connect(music);
+  mix.connect(hall).connect(hallLevel).connect(limiter);
 
   /** A level that rises to a peak, then fades out */
   const createLevel = (peak: number, attack: number, length: number) => {
@@ -164,20 +147,6 @@ export function createSoundtrack(
     );
   };
 
-  /** Say something over the music, after a delay in seconds */
-  const speak = (sound: string | null | undefined, delay: number) => {
-    if (!sound) return;
-    const start = context.currentTime + delay;
-    const speech = context.createBufferSource();
-    const level = context.createGain();
-    speech.buffer = readVoice(context, sound);
-    level.gain.value = 1.1;
-    speech.connect(level).connect(limiter);
-    speech.start(start);
-    music.gain.setTargetAtTime(0.4, start - 0.05, 0.05);
-    music.gain.setTargetAtTime(1, start + speech.buffer.duration, 0.3);
-  };
-
   /** A quiet chord under a whole scene, which overlaps with the next */
   const playPad = (chord: number[], length: number) => {
     const now = context.currentTime;
@@ -201,8 +170,6 @@ export function createSoundtrack(
 
   const play = (cue: RevealCue) => {
     const chord = getChord(cue, playerCount);
-    const announcement =
-      cue.scene === "player" ? announcements[cue.index] : undefined;
     switch (cue.type) {
       case "scene":
         playPad(chord, cue.length / 1000);
@@ -213,10 +180,6 @@ export function createSoundtrack(
         break;
       case "number":
         playDrum(0.7, 1);
-        speak(announcement?.number, 0.12);
-        break;
-      case "player":
-        speak(announcement?.name, 0.25);
         break;
       case "row":
         playBell(
@@ -229,15 +192,10 @@ export function createSoundtrack(
     }
   };
 
-  let announcements: Announcement[] = [];
   let previous: number | null = null;
   let pad: RevealCue | null = null;
 
   return {
-    /** What to say for each player. More can follow while it plays. */
-    setAnnouncements(next: Announcement[]) {
-      announcements = next;
-    },
     /** Play what is due. Call it on every frame, with the reveal's time. */
     update(time: number) {
       const last = previous;

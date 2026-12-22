@@ -3,13 +3,11 @@ import { EventEmitter } from "node:events";
 
 import { loadAuction, saveAuction } from "@/server/auction/storage";
 import { getLiveSeason, getSeason, getSeasonYear } from "@/server/season";
-import { prepareVoice } from "@/server/voice/voice";
 import {
   addToFeed,
   applyAction,
   AuctionError,
   createAuction,
-  getFreeAgents,
 } from "@/shared/auction/engine";
 import type { AuctionAction, AuctionState } from "@/shared/auction/types";
 
@@ -85,18 +83,14 @@ export const holdAuction = (run: (state: AuctionState) => Promise<void>) =>
 
 export const act = (action: AuctionAction) =>
   change(async (state) => {
-    const season = await getLiveSeason();
     const next = applyAction(
-      season,
+      await getLiveSeason(),
       state,
       action,
       Date.now(),
       () => randomInt(2 ** 32) / 2 ** 32,
     );
     if (next === state) return state;
-    if (next.stage === "reveal") {
-      prepareVoice(getFreeAgents(season, next).map(({ name }) => name));
-    }
     if (action.type === "enter" || action.type === "lock") {
       const { teamId } = action;
       // Taking back the commissioner's move shouldn't take back a team's picks

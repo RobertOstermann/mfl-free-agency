@@ -26,7 +26,7 @@ describe("getCues", () => {
 
     expect(
       cues.flatMap((cue) =>
-        cue.type === "player" && cue.scene === "player" ? [cue.index] : [],
+        cue.type === "number" && cue.scene === "player" ? [cue.index] : [],
       ),
     ).toEqual([0, 1, 2]);
     expect(cues.filter(({ type }) => type === "row")).toHaveLength(3);

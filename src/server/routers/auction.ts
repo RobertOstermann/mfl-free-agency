@@ -10,8 +10,6 @@ import {
 } from "@/server/auction/store";
 import { publicProcedure, router, teamProcedure } from "@/server/context";
 import { getLiveSeason } from "@/server/season";
-import { getAnnouncements } from "@/server/voice/voice";
-import { getFreeAgents } from "@/shared/auction/engine";
 import { teamActionSchema } from "@/shared/auction/types";
 
 /** Any action but its team, which is the signed-in one */
@@ -42,24 +40,6 @@ export const auctionRouter = router({
       disconnect();
     }
   }),
-  /**
-   * What the voice says in the reveal. Only for the order the person can see,
-   * so it gives nothing away before that.
-   */
-  announcements: publicProcedure
-    .input(z.object({ order: z.array(z.string()).max(200) }))
-    .query(async ({ input }) => {
-      const { order, rights } = await getSnapshot({
-        teamId: null,
-        isCommissioner: false,
-      });
-      if (!order.length || order.join() !== input.order.join()) {
-        return { announcements: [], isComplete: true };
-      }
-      const players = getFreeAgents(await getLiveSeason(), { order, rights });
-
-      return getAnnouncements(players.map(({ name }) => name));
-    }),
   act: teamProcedure
     .input(ownActionSchema)
     .mutation(({ ctx, input }) => act({ ...input, teamId: ctx.teamId })),

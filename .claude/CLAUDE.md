@@ -47,7 +47,6 @@ Signings are then sent to MFL. There is also a salary cap tracker.
 | `src/server/season.ts`             | The season: read from MFL once, then from the database                              |
 | `src/server/auction/store.ts`  | The live state: saves each change, then tells everyone                      |
 | `src/server/mfl`               | MFL's API: client, reads, export                                            |
-| `src/server/voice`             | The reveal's announcer: a local voice model, run as its own process          |
 | `src/server/session.ts`        | Sign-in                                                                     |
 | `src/server/routers`           | tRPC routers                                                                |
 | `src/client/context`           | The live state, for every component (`useAuction`)                          |
@@ -74,7 +73,6 @@ Signings are then sent to MFL. There is also a salary cap tracker.
 - **Secrets.** `getSnapshot` decides what each person sees. Other teams' picks (even how many) and the order must not be in it before the reveal.
 - **MFL passwords** go to MFL and nowhere else: never save or log them. The commissioner's MFL cookie is only in memory, so the export needs a new sign-in after a restart.
 - **MFL imports change the real league.** Never send `OVERWRITE` with `auctionResults`, or `salaries` without `APPEND=1`: both erase what isn't sent. Try changes with `npm run mfl:mock`.
-- **The announcer** (`src/server/voice`) downloads its model, about 90 MB, the first time it speaks. If it fails, the reveal plays with only music. `@huggingface/transformers` is overridden in `package.json` because the version `kokoro-js` asks for has known vulnerabilities.
 - MFL limits requests. Go through `src/server/mfl/client.ts`, which spaces them out.
 - The dev server evaluates `src/server` again after an edit, so state that must last lives on `globalThis`.
 - Without `DATABASE_URL` the auction is only in memory. If the database can't be read, the site shows an error instead of starting over.
