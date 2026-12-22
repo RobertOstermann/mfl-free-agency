@@ -1,11 +1,4 @@
 // use prisma-8
-model Counter {
-  id    String @id @onCreate(uuid(7))
-  value Int
-
-  @@map("counter")
-}
-
 /// One season's free agency: the players, rosters, bids and messages, saved as
 /// a document after every change (see `src/server/auction/store.ts`).
 model Season {

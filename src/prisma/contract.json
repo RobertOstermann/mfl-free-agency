@@ -4,10 +4,6 @@
   "target": "postgres",
   "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
-    "counter": {
-      "model": "Counter",
-      "namespace": "public"
-    },
     "season": {
       "model": "Season",
       "namespace": "public"
@@ -17,37 +13,6 @@
     "namespaces": {
       "public": {
         "models": {
-          "Counter": {
-            "fields": {
-              "id": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "value": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              }
-            },
-            "relations": {},
-            "storage": {
-              "fields": {
-                "id": {
-                  "column": "id"
-                },
-                "value": {
-                  "column": "value"
-                }
-              },
-              "namespaceId": "public",
-              "table": "counter"
-            }
-          },
           "Season": {
             "fields": {
               "players": {
@@ -111,28 +76,6 @@
       "public": {
         "entries": {
           "table": {
-            "counter": {
-              "columns": {
-                "id": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "value": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                }
-              },
-              "foreignKeys": [],
-              "indexes": [],
-              "primaryKey": {
-                "columns": [
-                  "id"
-                ]
-              },
-              "uniques": []
-            },
             "season": {
               "columns": {
                 "players": {
@@ -174,25 +117,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "688082fd9847d6d1778004ddc99d24abe8663407c129aba19be2cf1e482894aa"
-  },
-  "execution": {
-    "executionHash": "a0c2bf4309fee4cf5f44eb400385185416b49145e50595ebedd6a595110373f9",
-    "mutations": {
-      "defaults": [
-        {
-          "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "counter",
-            "field": "id",
-            "namespace": "public"
-          }
-        }
-      ]
-    }
+    "storageHash": "ad2eea6f482911d8c4ed6764651434c1315090fba559f729fc21ebeefa92db19"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

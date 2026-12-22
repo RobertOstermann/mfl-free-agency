@@ -18,9 +18,8 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'688082fd9847d6d1778004ddc99d24abe8663407c129aba19be2cf1e482894aa'>;
-export type ExecutionHash =
-  ExecutionHashBase<'a0c2bf4309fee4cf5f44eb400385185416b49145e50595ebedd6a595110373f9'>;
+  StorageHashBase<'ad2eea6f482911d8c4ed6764651434c1315090fba559f729fc21ebeefa92db19'>;
+export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -324,11 +323,6 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_Counter = {
-    id: FieldOutputTypes['public']['Counter']['id'];
-    value: FieldOutputTypes['public']['Counter']['value'];
-    readonly [RelationKeys]?: never;
-  };
   export type public_Season = {
     players: FieldOutputTypes['public']['Season']['players'];
     state: FieldOutputTypes['public']['Season']['state'];
@@ -340,7 +334,6 @@ export namespace Models {
 
 export declare const models: {
   public: {
-    Counter: Models.public_Counter;
     Season: Models.public_Season;
   };
 };
@@ -363,26 +356,6 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly counter: {
-              columns: {
-                readonly id: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly value: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-              };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
-              indexes: readonly [];
-              foreignKeys: readonly [];
-            };
             readonly season: {
               columns: {
                 readonly players: {
@@ -427,34 +400,12 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly counter: { readonly namespace: 'public' & NamespaceId; readonly model: 'Counter' };
     readonly season: { readonly namespace: 'public' & NamespaceId; readonly model: 'Season' };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Counter: {
-            readonly fields: {
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly value: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-            };
-            readonly relations: Record<string, never>;
-            readonly storage: {
-              readonly table: 'counter';
-              readonly namespaceId: 'public';
-              readonly fields: {
-                readonly id: { readonly column: 'id' };
-                readonly value: { readonly column: 'value' };
-              };
-            };
-          };
           readonly Season: {
             readonly fields: {
               readonly players: {
@@ -517,21 +468,6 @@ type ContractBase = Omit<
     | 'db.scalarList'
   )[];
   readonly extensions: {};
-  readonly execution: {
-    readonly executionHash: ExecutionHash;
-    readonly mutations: {
-      readonly defaults: readonly [
-        {
-          readonly onCreate: { readonly id: 'uuidv7'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'counter';
-            readonly field: 'id';
-            readonly namespace: 'public';
-          };
-        },
-      ];
-    };
-  };
   readonly meta: {};
   readonly profileHash: ProfileHash;
 };
