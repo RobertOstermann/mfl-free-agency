@@ -74,7 +74,7 @@
   },
   "devDependencies": {
     "@niku/vite-env-caster": "1.2.0",
-    "@ostermann/config": "0.2.0",
+    "@ostermann/config": "0.3.0",
     "@prisma/cli-engine": "0.12.2",
     "@types/canvas-confetti": "1.9.0",
     "@types/express": "5.0.6",
