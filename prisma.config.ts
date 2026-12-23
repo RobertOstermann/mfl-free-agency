@@ -6,7 +6,6 @@ import { config as loadEnv } from "dotenv";
 // overwrites an already-set key, so load the higher-priority file first.
 loadEnv({ path: [".env.local", ".env"], quiet: true });
 
-// eslint-disable-next-line import/no-default-export
 export default definePrismaConfig({
   skills: { agents: ["claude"] },
   orm: ormConfig({

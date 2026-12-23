@@ -1,4 +1,4 @@
-import tailwindConfig from "@ostermann/prettier-config/tailwind";
+import tailwindConfig from "@ostermann/config/prettier/tailwind";
 
 /**
  * @type {import("prettier").Config &
@@ -7,15 +7,6 @@ import tailwindConfig from "@ostermann/prettier-config/tailwind";
  */
 const config = {
   ...tailwindConfig,
-  // Jsdoc setup
-  jsdocCapitalizeDescription: false,
-  jsdocSeparateReturnsFromParam: true,
-  // Tailwind Setup
-  plugins: [
-    "prettier-plugin-jsdoc",
-    "prettier-plugin-tailwindcss",
-    "prettier-plugin-packagejson",
-  ],
   tailwindStylesheet: "./src/styles/tailwind.css",
   tailwindAttributes: [
     "class",
@@ -24,7 +15,6 @@ const config = {
     "/.*className.*/",
     "/.*ClassName.*/",
   ],
-  tailwindFunctions: ["classnames", "clsx", "cn", "cva", "tv"],
 };
 
 export default config;

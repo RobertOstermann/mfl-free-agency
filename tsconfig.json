@@ -42,6 +42,7 @@
   },
   "include": [
     "src",
+    "config/**/*.ts",
     "scripts/**/*.ts",
     "scripts/**/*.tsx",
     "prisma.config.ts",

@@ -1,7 +1,8 @@
-import { baseConfig } from "@ostermann/eslint-config";
-import { reactConfig } from "@ostermann/eslint-config/react";
-import { tailwindConfig } from "@ostermann/eslint-config/tailwind";
-import { tanstackRouterConfig } from "@ostermann/eslint-config/tanstack-router";
+import { baseConfig } from "@ostermann/config/eslint";
+import { reactConfig } from "@ostermann/config/eslint/react";
+import { shadcnConfig } from "@ostermann/config/eslint/shadcn";
+import { tailwindConfig } from "@ostermann/config/eslint/tailwind";
+import { tanstackRouterConfig } from "@ostermann/config/eslint/tanstack-router";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 /**
@@ -20,12 +21,6 @@ const cnConditionalClasses = {
     'CallExpression[callee.name="cn"] > LogicalExpression[operator="&&"]',
   message:
     'Pass conditional classes to cn as an object: { "class": condition }, not condition && "class"',
-};
-
-/** Boolean attributes are written short (`disabled`), not `disabled={true}` */
-const booleanAttributes = {
-  selector: "JSXAttribute > JSXExpressionContainer > Literal[value=true]",
-  message: "Leave out `={true}`: write the attribute on its own",
 };
 
 export default defineConfig(
@@ -52,9 +47,6 @@ export default defineConfig(
   {
     files: ["**/*.ts", "**/*.tsx"],
     rules: {
-      // @ostermann
-      // Boolean attributes are written short (`disabled`), not `disabled={true}`
-      "@ostermann/jsx-boolean-value": "off",
       // typescript-eslint
       // Flags anything marked `@deprecated`, so upgrades don't hide behind it
       "@typescript-eslint/no-deprecated": "error",
@@ -64,11 +56,7 @@ export default defineConfig(
         "error",
         { restrict: [hexClass] },
       ],
-      "no-restricted-syntax": [
-        "error",
-        cnConditionalClasses,
-        booleanAttributes,
-      ],
+      "no-restricted-syntax": ["error", cnConditionalClasses],
     },
   },
   // Route files follow the router's naming (`+page`, `+layout`, `__root`)
@@ -79,15 +67,5 @@ export default defineConfig(
     },
   },
   // Kept as shadcn writes them, so updates from its CLI stay easy to merge
-  {
-    files: ["src/client/components/shadcn/**/*"],
-    rules: {
-      "check-file/filename-naming-convention": "off",
-      "no-restricted-syntax": "off",
-      "react-refresh/only-export-components": "off",
-      "@eslint-react/no-context-provider": "off",
-      "@eslint-react/no-use-context": "off",
-      "@eslint-react/use-state": "off",
-    },
-  },
+  shadcnConfig,
 );

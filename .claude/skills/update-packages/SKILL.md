@@ -68,8 +68,7 @@ Update **families together**, at matching versions:
 - `vite`, `@vitejs/plugin-react`, `vitest`, `@vitest/ui`, and the Vite plugins, when Vite moves a major
 - `@trpc/client`, `@trpc/server`, `@trpc/tanstack-react-query`
 - `tailwindcss`, `@tailwindcss/vite`
-- `eslint`, `@eslint/js`; on a new eslint major, check every plugin's `eslint` peer range first, `@ostermann/eslint-config` included
-- `prettier`, `prettier-plugin-*`, `@ostermann/prettier-config`
+- `eslint`, `@eslint/js`; on a new eslint major, check every plugin's `eslint` peer range first, `@ostermann/config` (which brings the ESLint and Prettier plugins) included
 
 For each major, read the changelog, release notes or migration guide first, then `grep` the repo for the affected APIs. If it needs a large or risky migration, ask the user whether to include it, or list it as deferred with what it would take. Be most careful with `@trpc/*`: the live auction runs on its subscriptions, and no test covers them.
 
